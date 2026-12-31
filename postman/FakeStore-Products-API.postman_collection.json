@@ -1,0 +1,312 @@
+{
+  "info": {
+    "name": "FakeStore Products API (HCL Backend)",
+    "description": "Complete Postman collection for Spring Boot FakeStore Products backend: CRUD, PATCH, Search, Categories, Pagination & Sorting, and Exception Handling.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "CRUD",
+      "item": [
+        {
+          "name": "GET All Products (20 FakeStore items)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "GET Product by ID (1)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/1"
+          }
+        },
+        {
+          "name": "POST Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Wireless Mechanical Keyboard\",\n  \"price\": 79.99,\n  \"description\": \"Compact RGB mechanical keyboard with tactile switches\",\n  \"category\": \"electronics\",\n  \"image\": \"https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_t.png\",\n  \"rating\": {\n    \"rate\": 4.5,\n    \"count\": 85\n  }\n}"
+            },
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "PUT Full Update Product (ID 21)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Wireless Mechanical Keyboard Pro\",\n  \"price\": 89.99,\n  \"description\": \"Updated compact RGB mechanical keyboard with hot-swap switches\",\n  \"category\": \"electronics\",\n  \"image\": \"https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_t.png\",\n  \"rating\": {\n    \"rate\": 4.8,\n    \"count\": 120\n  }\n}"
+            },
+            "url": "{{baseUrl}}/products/21"
+          }
+        },
+        {
+          "name": "PATCH Partial Update Product (ID 21)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 74.99,\n  \"rating\": {\n    \"rate\": 4.9\n  }\n}"
+            },
+            "url": "{{baseUrl}}/products/21"
+          }
+        },
+        {
+          "name": "DELETE Product (ID 21)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/products/21"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search & Categories",
+      "item": [
+        {
+          "name": "GET All Categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/categories"
+          }
+        },
+        {
+          "name": "Search by Exact Title",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/search?title=Mens Cotton Jacket",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "search"],
+              "query": [{ "key": "title", "value": "Mens Cotton Jacket" }]
+            }
+          }
+        },
+        {
+          "name": "Search by Title Contains",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/search/contains?title=ssd",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "search", "contains"],
+              "query": [{ "key": "title", "value": "ssd" }]
+            }
+          }
+        },
+        {
+          "name": "Search by Category",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/search/category?category=electronics",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "search", "category"],
+              "query": [{ "key": "category", "value": "electronics" }]
+            }
+          }
+        },
+        {
+          "name": "Search by Exact Price",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/search/price?price=109",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "search", "price"],
+              "query": [{ "key": "price", "value": "109" }]
+            }
+          }
+        },
+        {
+          "name": "Search by Price Range",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/search/price-range?min=50&max=150",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "search", "price-range"],
+              "query": [
+                { "key": "min", "value": "50" },
+                { "key": "max", "value": "150" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by Title and Price",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/search/title-and-price?title=Mens Cotton Jacket&price=55.99",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "search", "title-and-price"],
+              "query": [
+                { "key": "title", "value": "Mens Cotton Jacket" },
+                { "key": "price", "value": "55.99" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pagination & Sorting",
+      "item": [
+        {
+          "name": "GET Products Page 0 (size=5, sortBy=id, asc)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/page?page=0&size=5&sortBy=id&sortDir=asc",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "page"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "5" },
+                { "key": "sortBy", "value": "id" },
+                { "key": "sortDir", "value": "asc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Products Page 0 Sorted by Price DESC",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/page?page=0&size=5&sortBy=price&sortDir=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "page"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "5" },
+                { "key": "sortBy", "value": "price" },
+                { "key": "sortDir", "value": "desc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Products Paginated Search (Title Contains)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/search/contains/page?title=jacket&page=0&size=2&sortBy=price&sortDir=asc",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "search", "contains", "page"],
+              "query": [
+                { "key": "title", "value": "jacket" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "2" },
+                { "key": "sortBy", "value": "price" },
+                { "key": "sortDir", "value": "asc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Products Paginated by Category",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/search/category/page?category=electronics&page=0&size=3&sortBy=rating.rate&sortDir=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "search", "category", "page"],
+              "query": [
+                { "key": "category", "value": "electronics" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "3" },
+                { "key": "sortBy", "value": "rating.rate" },
+                { "key": "sortDir", "value": "desc" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exception Handling",
+      "item": [
+        {
+          "name": "404 Product Not Found",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/999"
+          }
+        },
+        {
+          "name": "400 Validation Error (Negative Price / Blank Fields)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"price\": -10\n}"
+            },
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "400 Type Mismatch (Non-numeric ID)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/abc"
+          }
+        },
+        {
+          "name": "400 Invalid Pagination Sort Field",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/page?page=0&size=5&sortBy=unknownField&sortDir=asc",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "page"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "5" },
+                { "key": "sortBy", "value": "unknownField" },
+                { "key": "sortDir", "value": "asc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "400 Malformed JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ invalid json }"
+            },
+            "url": "{{baseUrl}}/products"
+          }
+        }
+      ]
+    }
+  ]
+}
